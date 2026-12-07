@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.ecloud
+attestation/.env
+attestation/.env.ecloud
+artifacts/
+*.log

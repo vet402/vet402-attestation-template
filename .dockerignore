@@ -1,0 +1,10 @@
+node_modules
+.git
+.env
+.env.*
+!attestation/.env.example
+attestation/.env
+attestation/.env.ecloud
+artifacts
+test
+*.log

@@ -1,0 +1,24 @@
+{
+  "note": "local test key, not an EigenCompute attestation",
+  "signerKind": "local-test-mnemonic",
+  "message": "vet402-attestation/v1|rulesVersion=2026-11-30.1|decisionSha256=3a89ffa4992b175ca82256710f136c43431ef0db1e884ca0c66b9bfc8c837b2a|dockerImageDigest=unknown|eigenDeployId=unknown",
+  "signature": "0x718206d01b8f1ea8ef3a1f830f1bb65043d3e32ac4e819caf3ba40118b66c87d1550149deb3f5774b222c729a66d57521d9beb1bb00735605c9744a6cd16053c1c",
+  "signerAddress": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "decision": {
+    "recommendation": "ALLOW",
+    "reason_codes": [
+      "l0_pass",
+      "l1_delivered",
+      "l2_undeclared"
+    ],
+    "rulesVersion": "2026-11-30.1"
+  },
+  "decisionSha256": "3a89ffa4992b175ca82256710f136c43431ef0db1e884ca0c66b9bfc8c837b2a",
+  "factsRef": "payer-allow",
+  "factsSha256": "4fca54c722de6fd9d3da8adad11cf0efd41647b43764a62a6394a55c172a8f16",
+  "dockerImageDigest": "unknown",
+  "eigenDeployId": "unknown",
+  "gitCommit": "unknown",
+  "verifyUrl": null,
+  "unverified": true
+}

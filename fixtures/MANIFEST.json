@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "source": "vet402/vet402@3d8a2d3843319a2ed169b5da54058e130804f8ca fixtures/decide (byte-identical copies)",
+  "facts": {
+    "payee-allow": {
+      "path": "facts/payee-allow.json",
+      "sha256": "eb2f047b3222e2288b1d72c7b48286c73236807f72013b046c0fa67a44e73130"
+    },
+    "payee-block": {
+      "path": "facts/payee-block.json",
+      "sha256": "dbfb3d808d78f21c227436b3af05abc8971290f7f5172759d6f5c71f36094d30"
+    },
+    "payee-warn": {
+      "path": "facts/payee-warn.json",
+      "sha256": "5c4a78fe3247eddf175a68ead58d4a2e87f67bf021e7aa77a1455e5caea8cafc"
+    },
+    "payer-allow": {
+      "path": "facts/payer-allow.json",
+      "sha256": "4fca54c722de6fd9d3da8adad11cf0efd41647b43764a62a6394a55c172a8f16"
+    },
+    "payer-block": {
+      "path": "facts/payer-block.json",
+      "sha256": "34758fa85d19d8f88ea2229127b9b5763a39876c9a768676abc0a2ae38d1f878"
+    },
+    "payer-warn": {
+      "path": "facts/payer-warn.json",
+      "sha256": "4e9d67dbe7f76cd45391ee681d93221b534e8cff83e447a5e9440e9125394400"
+    }
+  }
+}

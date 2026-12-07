@@ -1,0 +1,73 @@
+// ============================================================
+// 判定規則の版（発効 UTC）。読み手は rulesVersionAt(at) だけ使う。
+// Integrity 1.3 の日付と版名は INTEGRITY_1_3_RELEASE の1か所だけ（null = 未発効）。
+// ============================================================
+
+export type Integrity13Release = {
+  readonly effectiveAtUtc: string;
+  readonly version: string;
+};
+
+/** null = Integrity 1.3 は未発効（hold）。日付と版を同時にセットする。 */
+export const INTEGRITY_1_3_RELEASE: Integrity13Release | null = null;
+
+const BASE_RULES_ROW = { version: "2026-11-30.1", effectiveAtUtc: "2026-11-30T00:00:00.000Z" } as const;
+
+export function decisionRulesVersionSchedule(
+  release: Integrity13Release | null = INTEGRITY_1_3_RELEASE,
+): readonly { version: string; effectiveAtUtc: string }[] {
+  if (release === null) return [BASE_RULES_ROW];
+  return [BASE_RULES_ROW, release];
+}
+
+/** 発効 UTC 時刻の昇順（本番の INTEGRITY_1_3_RELEASE から組み立てる）。 */
+export const DECISION_RULES_VERSION_SCHEDULE = decisionRulesVersionSchedule();
+
+export function integrity13EffectiveMs(
+  release: Integrity13Release | null = INTEGRITY_1_3_RELEASE,
+): number | null {
+  if (release === null) return null;
+  const ms = Date.parse(release.effectiveAtUtc);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+/** 日次刻印の盲検投影を始める最初の UTC 日（YYYY-MM-DD）。未発効なら null。 */
+export function blindCommitFromDay(release: Integrity13Release | null = INTEGRITY_1_3_RELEASE): string | null {
+  if (release === null) return null;
+  return release.effectiveAtUtc.slice(0, 10);
+}
+
+export function anchorDayUsesBlindCommit(
+  day: string,
+  release: Integrity13Release | null = INTEGRITY_1_3_RELEASE,
+): boolean {
+  const from = blindCommitFromDay(release);
+  return from !== null && day >= from;
+}
+
+export function integrity13ActiveAt(
+  at: Date,
+  release: Integrity13Release | null = INTEGRITY_1_3_RELEASE,
+): boolean {
+  const ms = integrity13EffectiveMs(release);
+  return ms !== null && at.getTime() >= ms;
+}
+
+/**
+ * 研究データセット・回帰 JSON に刻む版の基準時刻。main が 2026-11-30.1 を固定していたのと同じバイトにする。
+ * 12/15 発効前の任意の時刻でよいが、凍結成果物の意味を固定するため 2026-12-14 末 UTC を使う。
+ */
+export const RESEARCH_DATASET_RULES_AT = new Date("2026-12-14T23:59:59.999Z");
+
+export function rulesVersionAt(
+  at: Date,
+  release: Integrity13Release | null = INTEGRITY_1_3_RELEASE,
+): string {
+  const t = at.getTime();
+  if (!Number.isFinite(t)) throw new Error("rulesVersionAt: invalid Date");
+  let version: string = BASE_RULES_ROW.version;
+  for (const row of decisionRulesVersionSchedule(release)) {
+    if (t >= Date.parse(row.effectiveAtUtc)) version = row.version;
+  }
+  return version;
+}
